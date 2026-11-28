@@ -1,243 +1,170 @@
 "use client";
-
-import Image from "next/image";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import ProjectDetails from "./ProjectDetails";
-import { Project } from "@/types";
 
-export default function ProjectsSection() {
-  const projects = [
-    {
-      id: 1,
-      title: "Wolves Art",
-      description:
-        "Wolves Art is a modern creative agency website built using Next.js, MUI, and Framer Motion. It showcases a wide range of design services, including Web Design, UI/UX Design, Print, Illustration, Motion Design, and Interactive Design. The website features a clean and responsive layout with smooth animations, making it easy for visitors to explore services and projects. Wolves Art combines creativity, functionality, and an engaging user experience to present professional design work in a visually appealing way.",
-      tech: ["Next.js", "Framer Motion", "MUI", "React Hooks", "TypeScript"],
-      image: "/Images/WolvesArt-2.jpg",
-      details: "true",
-    },
-    {
-      id: 2,
-      title: "Lit Collective",
-      description:
-        "Lit Collective is a modern web application built with React.js and MUI (Material-UI). The website delivers a clean, responsive, and professional design that highlights creative content in a simple and user-friendly way. MUI was used for building consistent UI components and applying custom themes. The project was deployed on Vercel, ensuring fast performance and global accessibility.",
-      tech: ["React.js", "MUI", "TypeScript", "CSS-in-js"],
-      image: "/Images/LitCollective.jpg",
-      details: "true",
-    },
-    {
-      id: 3,
-      title: "Ethan Suero",
-      description:
-        "Ethan Suero is a web application built with React.js and MUI that delivers a sleek and responsive user interface. The project makes use of Material-UI’s theming and grid system to ensure a consistent design across devices. Structured with reusable components, the site is easy to maintain and extend. Deployed on Vercel, it benefits from fast loading speeds and reliable global hosting.",
-      tech: ["React.js", "MUI", "TypeScript", "CSS-in-js"],
-      image: "/Images/EthanSuero.png",
-      details: "true",
-    },
-    {
-      id: 4,
-      title: "Horizon",
-      description:
-        "Horizon is a multi-page web application built with Next.js and Tailwind CSS that provides detailed information about the Saudi passport. It shows which countries require a visa to enter Saudi Arabia and offers guidance on obtaining Saudi citizenship. The project uses reusable React components for a consistent UI, utility files to manage structured data, and React Hooks (useState, useEffect, useMemo, useRef) to handle dynamic content and optimize performance. React Icons and Framer Motion enhance the visuals, Next.js Image ensures optimized loading, and Tailwind CSS provides a responsive layout. The project is deployed on Vercel for fast and globally accessible performance.",
-      tech: [
-        "Next.js",
-        "Tailwind CSS",
-        "React Hooks",
-        "Framer Motion",
-        "Utils",
-      ],
-      image: "/Images/Horizon.jpg",
-      details: "true",
-    },
-    {
-      id: 5,
-      title: "Dr Wafa Clinics App/Booking Engine",
-      description:
-        "Dr Wafa Clinics App/Booking Engine is a scalable hospital management system designed to streamline healthcare operations. Built with Nestjs and PostgreSQL,  it manages appointments, pharmacy e-commerce, billing, and procurement. The system features conflict-free scheduling, automated insurance billing, and real-time stock tracking. A React Native mobile app ensures real-time updates, offline support, and role-based dashboards for doctors, patients, and admins. Deployed with Docker and Vercel, the solution guarantees high availability, seamless scaling, and secure data handling.",
-      tech: [
-        "Next.js",
-        "Nestjs",
-        "PostgreSQL",
-        "React Native",
-        "MUI",
-        "Docker",
-      ],
-      image: "/Images/WafaClinic.jpg",
-      details: "true",
-    },
-    {
-      id: 6,
-      title: "HRM",
-      description:
-        "HRM is a comprehensive office management application built with React.js and MUI, designed to streamline tasks such as attendance tracking, leave applications, project management, payroll processing, and other administrative operations. The platform uses Redux for state management to ensure a consistent and responsive user experience. Authentication and role-based access control secure sensitive employee and payroll data. The backend is built with NestJS, PostgreSQL, and Prisma for scalable, efficient, and reliable data handling. Deployed on Vercel, it provides fast performance and reliable access for office staff.",
-      tech: [
-        "React.js",
-        "MUI",
-        "Redux",
-        "NestJS",
-        "PostgreSQL",
-        "Prisma",
-        "TypeScript",
-        "JavaScript",
-        "Vercel",
-      ],
-      image: "/Images/TDC.png",
-      details: "true",
-    },
-  ];
+const PROJECTS = [
+  {
+    id: 1,
+    title: "Ethan Suero",
+    category: "frontend",
+    description:
+      "Sleek React.js portfolio showcasing digital design services with responsive MUI components.",
+    image: "/Images/EthanSuero.png",
+    tech: ["React.js", "MUI", "TypeScript", "Framer Motion"],
+    liveUrl: "http://ethan-suero-chi.vercel.app/",
+    githubUrl: "https://github.com/MuhammadZaeem500/ethan-suero",
+  },
+  {
+    id: 2,
+    title: "Horizon",
+    category: "frontend",
+    description:
+      "Responsive immigration and residency guidance platform built with Next.js and Tailwind CSS.",
+    image: "/Images/Horizon.jpg",
+    tech: ["Next.js", "Tailwind CSS", "TypeScript", "Framer Motion"],
+  },
+  {
+    id: 3,
+    title: "PulmoAI",
+    category: "fullstack",
+    description:
+      "AI-powered pulmonary disease advisory platform with role-based portals for patients, doctors, and admins.",
+    image: "/Images/PulmoAI.png",
+    tech: ["Next.js", "React.js", "TypeScript", "FastAPI", "PostgreSQL"],
+    liveUrl: "https://pulmo-ai-ochre.vercel.app/",
+    githubUrl: "https://github.com/MuhammadZaeem500/pulmo-ai",
+  },
+  {
+    id: 4,
+    title: "Cognitive Vault",
+    category: "ai",
+    description:
+      "Multi-user RAG document intelligence assistant. Upload files and receive grounded answers with source citations.",
+    image: "/Images/CognitiveVault.png",
+    tech: ["Python", "FastAPI", "ChromaDB", "FastEmbed", "Docker"],
+    liveUrl: "https://cognitive-vault.onrender.com/",
+    githubUrl: "https://github.com/MuhammadZaeem500/cognitive-vault",
+  },
+  {
+    id: 5,
+    title: "NYC Cab Service",
+    category: "ai",
+    description:
+      "End-to-end data analysis and fare prediction system trained on 2.3M NYC Yellow Taxi trip records.",
+    image: "/Images/NYCCab.png",
+    tech: ["Python", "Pandas", "Scikit-learn", "FastAPI", "Render"],
+    liveUrl: "https://nyc-yellow-taxi-data-analysis.onrender.com/",
+  },
+  {
+    id: 6,
+    title: "LoanLens",
+    category: "ai",
+    description:
+      "Loan approval prediction system with 92.62% accuracy. Interactive Gradio interface for eligibility predictions.",
+    image: "/Images/LoanLens.png",
+    tech: ["Python", "Scikit-learn", "Pandas", "Seaborn", "Gradio"],
+    liveUrl: "https://loan-lens-vkb3.onrender.com/",
+    githubUrl: "https://github.com/MuhammadZaeem500/loan-lens",
+  },
+  {
+    id: 7,
+    title: "BookShelf",
+    category: "fullstack",
+    description:
+      "Full-stack book discovery platform inspired by Letterboxd with reading shelves, reviews, and social feeds.",
+    image: "/Images/BookShelf.png",
+    tech: ["Next.js", "TypeScript", "NestJS", "Prisma", "PostgreSQL"],
+    liveUrl: "https://www.booksshelf.me/",
+    githubUrl: "https://github.com/MuhammadZaeem500/book-shelf",
+  },
+];
 
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+const FILTERS = [
+  { key: "all", label: "All Projects" },
+  { key: "frontend", label: "Frontend" },
+  { key: "fullstack", label: "Full-Stack" },
+  { key: "ai", label: "AI & ML" },
+];
+
+export default function Projects() {
+  const [activeFilter, setActiveFilter] = useState("all");
+  const [selectedProjectId, setSelectedProjectId] = useState(null);
+  const [failedImages, setFailedImages] = useState({});
+
+  const filteredProjects = useMemo(() => {
+    if (activeFilter === "all") return PROJECTS;
+    return PROJECTS.filter((p) => p.category === activeFilter);
+  }, [activeFilter]);
 
   return (
-    <section className="bg-gray-900 text-white py-16 px-6" id="projects">
-      <div className="text-center mb-12">
-        <span className="inline-block px-4 py-1 border border-gray-600 rounded-full text-sm">
-          My Projects
-        </span>
-        <h2 className="text-3xl md:text-4xl font-bold mt-4">
-          Featured Work & Case Studies
-        </h2>
-        <p className="text-gray-400 max-w-2xl mx-auto mt-2">
-          Explore a selection of my recent projects showcasing my expertise in
-          full stack development.
-        </p>
+    <section id="projects" className="py-20 px-6 md:px-16 max-w-6xl mx-auto">
+      <div className="mb-16">
+        <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-3">Featured Projects</h2>
+        <p className="text-text-secondary text-sm md:text-base">Work across frontend, full-stack, and AI / machine learning.</p>
       </div>
 
-      <div className="space-y-28 max-w-6xl mx-auto">
-        {projects.map((proj, idx) => {
-          const isRightImage = idx % 2 === 0;
+      <div className="mb-12 flex flex-wrap gap-2">
+        {FILTERS.map((f) => (
+          <button
+            key={f.key}
+            onClick={() => setActiveFilter(f.key)}
+            className={`px-4 py-2 rounded text-sm font-medium transition duration-200 \${activeFilter === f.key ? "bg-accent-blue text-dark-bg" : "border border-slate-800 text-text-secondary hover:border-slate-700"}`}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
 
-          return (
-            <div
-              key={proj.title}
-              className={`flex flex-col lg:flex-row items-center gap-8 ${
-                !isRightImage ? "lg:flex-row-reverse" : ""
-              }`}
-            >
-              <motion.div
-                className="relative w-full lg:w-2/3 rounded-xl overflow-visible"
-                initial={{ opacity: 0, x: 100 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 }}
-                viewport={{ once: false }}
-              >
-                <Image
-                  src={proj.image}
-                  alt={proj.title}
-                  width={600}
-                  height={400}
-                  className="object-cover rounded-xl w-full h-auto"
-                />
-
-                <motion.div
-                  className={`absolute left-6/11 md:left-6/9 transform -translate-x-1/2 -bottom-8 md:-bottom-6 flex flex-wrap gap-2 bg-white/10 p-2 rounded-lg backdrop-blur-sm justify-center md:justify-start w-[100%] md:w-[70%] lg:w-[75%]`}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: 0.3 }}
-                  viewport={{ once: false }}
-                >
-                  {proj.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="text-[10px] sm:text-[11px] md:text-xs bg-[#1a1a1a]/70 border border-gray-700 rounded-full px-2 py-1 whitespace-nowrap"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </motion.div>
-              </motion.div>
-
-              <motion.div
-                className="w-full lg:w-1/2 mt-6 md:mt-0"
-                initial={{ opacity: 0, y: 100 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.9 }}
-                viewport={{ once: false }}
-              >
-                <h3 className="text-base md:text-xl font-semibold">
-                  {proj.title}
-                </h3>
-                <p className="text-gray-400 mt-3 text-xs md:text-sm text-justify">
-                  {proj.description}
-                </p>
-
-                <button
-                  onClick={() => setSelectedProject(proj)}
-                  className="mt-6 inline-flex items-center gap-2 px-4 py-2 border border-gray-600 rounded-lg hover:bg-white hover:text-black transition"
-                >
-                  View Project
-                  <svg
-                    width="16"
-                    height="16"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M5 12h14M12 5l7 7-7 7"
-                    />
-                  </svg>
-                </button>
-              </motion.div>
+      <div className="space-y-20">
+        {filteredProjects.map((p, i) => (
+          <motion.div
+            key={p.id}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+            className="space-y-6"
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+              <div className={i % 2 ? "lg:order-2" : ""}>
+                <div className="aspect-video rounded border border-slate-800 bg-dark-surface overflow-hidden flex items-center justify-center">
+                  {!failedImages[p.id] ? (
+                    <img src={p.image} alt={p.title} onError={() => setFailedImages((prev) => ({ ...prev, [p.id]: true }))} className="w-full h-full object-cover" />
+                  ) : (
+                    <p className="text-sm text-accent-blue">{p.title} Preview</p>
+                  )}
+                </div>
+              </div>
+              <div className={`space-y-4 \${i % 2 ? "lg:order-1" : ""}`}>
+                <h3 className="text-2xl md:text-3xl font-bold text-text-primary">{p.title}</h3>
+                <p className="text-text-secondary leading-relaxed text-sm md:text-base">{p.description}</p>
+                <button onClick={() => setSelectedProjectId(p.id)} className="inline-flex items-center gap-2 px-4 py-2 rounded text-sm font-medium bg-accent-blue text-dark-bg hover:bg-blue-500 transition duration-200">View Project <span>→</span></button>
+              </div>
             </div>
-          );
-        })}
+            <div className="flex flex-wrap gap-2 justify-center">{p.tech.map((t) => <span key={t} className="px-3 py-1 rounded text-xs font-medium bg-dark-surface border border-slate-800 text-text-secondary">{t}</span>)}</div>
+          </motion.div>
+        ))}
       </div>
 
       <AnimatePresence>
-        {selectedProject && (
+        {selectedProjectId && (
           <motion.div
-            className="fixed inset-0 bg-[#111] backdrop-blur-sm flex items-center justify-center z-50 p-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setSelectedProject(null)}
+            onClick={() => setSelectedProjectId(null)}
+            className="fixed inset-0 z-50 bg-dark-bg/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
           >
             <motion.div
-              className="bg-gray-900 p-6 rounded-xl max-w-3xl w-full relative overflow-y-auto max-h-[90vh]"
-              initial={{ scale: 0.9, opacity: 0, y: 50 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.9, opacity: 0, y: 50 }}
-              transition={{ duration: 0.3 }}
+              initial={{ scale: 0.95 }}
+              animate={{ scale: 1 }}
+              exit={{ scale: 0.95 }}
               onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-3xl rounded border border-slate-800 bg-dark-surface"
             >
-              <button
-                onClick={() => setSelectedProject(null)}
-                className="absolute top-4 right-4 text-gray-400 hover:text-white"
-              >
-                ✕
-              </button>
-
-              <motion.div
-                initial={{ opacity: 0, y: 50 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -50 }}
-                transition={{ duration: 0.6, ease: "easeInOut" }}
-              >
-                <h3 className="text-2xl font-bold mb-4">
-                  {selectedProject.title}
-                </h3>
-
-                <Image
-                  src={selectedProject.image}
-                  alt={selectedProject.title}
-                  width={750}
-                  height={300}
-                  className="rounded-lg mb-6 object-cover shadow-lg"
-                />
-              </motion.div>
-
-              {selectedProject.details === "true" ? (
-                <ProjectDetails projectId={selectedProject.id} />
-              ) : (
-                <div className="text-gray-400">
-                  <p>More details coming soon...</p>
-                </div>
-              )}
+              <button onClick={() => setSelectedProjectId(null)} className="absolute top-4 right-4 p-2 text-text-secondary hover:text-text-primary transition">✕</button>
+              <div className="p-6 md:p-8 overflow-y-auto max-h-[80vh]"><ProjectDetails projectId={selectedProjectId} /></div>
             </motion.div>
           </motion.div>
         )}

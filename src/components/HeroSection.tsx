@@ -5,54 +5,55 @@ import { motion } from "framer-motion";
 export default function HeroSection() {
   return (
     <section
-      className="bg-black text-white flex flex-col items-center justify-center min-h-screen px-6 py-22 md:py-16 text-center"
-      id="home"
+      id="hero"
+      className="pt-32 pb-20 px-6 md:px-16 max-w-6xl mx-auto text-center"
     >
-      <motion.h1
-        className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-extrabold leading-snug md:leading-tight "
-        initial={{ opacity: 0, x: -200 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: false, amount: 0.2 }}
-      >
-        Crafting <span className="text-white">Responsive</span> Modern
-        <br className="hidden sm:block" /> Web Apps
-        <span className="text-white"> With React & Next.js</span>
-      </motion.h1>
-
-      <motion.p
-        className="text-justify mt-6 max-w-xl sm:max-w-2xl md:max-w-3xl lg:max-w-4xl text-base sm:text-base md:text-lg text-gray-300 leading-relaxed"
-        initial={{ opacity: 0, x: 100 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        transition={{ duration: 1, delay: 0.2 }}
-        viewport={{ once: false, amount: 0.2 }}
-      >
-        I am a Front-End Developer with experience in building modern and
-        responsive web applications using React, Next.js, and MUI. I create
-        interactive and user-friendly interfaces, using Formik, Redux, and
-        custom components for efficient state management and seamless user
-        experience. I focus on delivering clean, maintainable, and scalable
-        front-end solutions while ensuring smooth integration with backend
-        services when needed.
-      </motion.p>
-
       <motion.div
-        className="mt-8 flex flex-col sm:flex-row sm:space-x-4 space-y-4 sm:space-y-0"
-        initial={{ opacity: 0, x: -100 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        transition={{ duration: 1, delay: 0.4 }}
-        viewport={{ once: false, amount: 0.2 }}
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        className="space-y-6"
       >
-        <a href="#projects">
-          <button className="bg-black text-white border border-white px-6 py-3 rounded-md font-semibold hover:bg-white hover:text-black transition">
-            View My Work
-          </button>
-        </a>
-        <a href="#contact">
-          <button className="bg-black border border-white px-6 py-3 rounded-md font-semibold hover:bg-white hover:text-black transition">
-            Contact Me
-          </button>
-        </a>
+        {/* Badge */}
+        <div className="inline-block">
+          <span className="text-xs font-medium text-accent-blue tracking-wide">
+            JUNIOR AI DEVELOPER
+          </span>
+        </div>
+
+        {/* Main heading */}
+        <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-text-primary leading-tight">
+          Full-Stack & AI Engineer
+        </h1>
+
+        {/* Subheading */}
+        <p className="text-sm md:text-base text-text-secondary max-w-2xl mx-auto leading-relaxed">
+          Building responsive web applications and RAG systems with Next.js, React, TypeScript, Python, and FastAPI.
+        </p>
+
+        {/* CTA Buttons */}
+        <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+          <a
+            href="#projects"
+            className="px-5 py-2.5 rounded text-sm font-medium bg-accent-blue text-dark-bg hover:bg-blue-500 transition duration-200"
+          >
+            View Projects
+          </a>
+          <a
+            href="#experience"
+            className="px-5 py-2.5 rounded text-sm font-medium border border-slate-800 text-accent-blue hover:border-slate-700 hover:bg-dark-surface transition duration-200"
+          >
+            Experience
+          </a>
+          <a
+            href="/CV.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-5 py-2.5 rounded text-sm font-medium border border-slate-800 text-text-secondary hover:text-text-primary hover:border-slate-700 transition duration-200"
+          >
+            Resume
+          </a>
+        </div>
       </motion.div>
     </section>
   );

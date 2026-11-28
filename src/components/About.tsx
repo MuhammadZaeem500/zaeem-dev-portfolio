@@ -1,89 +1,76 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 
-export default function AboutMe() {
+export default function About() {
   return (
     <section
-      className="bg-gray-900 text-white py-16 px-6 md:px-12 lg:px-24 flex flex-col gap-10"
-      id="aboutMe"
+      id="about"
+      className="py-20 px-6 md:px-16 max-w-6xl mx-auto"
     >
-      <div className="text-center">
-        <span className="inline-block px-4 py-1 border border-gray-600 rounded-full text-sm">
-          About Me
-        </span>
-      </div>
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        viewport={{ once: true }}
+        className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
+      >
+        {/* Profile Image */}
+        <div className="lg:col-span-5 flex justify-center">
+          <div className="w-full max-w-sm aspect-square rounded-lg overflow-hidden border border-slate-800 bg-dark-surface">
+            <img
+              src="/Images/Me-Imagined.jpg"
+              alt="Muhammad Zaeem"
+              className="w-full h-full object-cover"
+            />
+          </div>
+        </div>
 
-      <div className="flex flex-col md:flex-row items-center lg:items-start gap-10 relative">
-        <motion.div
-          className="relative w-full md:w-1/3 h-80 md:h-[400px] flex-shrink-0"
-          whileInView={{ opacity: 1, x: 0 }}
-          initial={{ opacity: 0, x: -50 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: false, amount: 0.2 }}
-        >
-          <Image
-            src="/Images/Zaeem.jpg"
-            alt="Muhammad Zaeem"
-            className="object-cover rounded-lg"
-            fill
-          />
-
-          <motion.div
-            className="absolute top-[-20px] left-[-20px] md:left-[-45px] lg:left-[-80px] bg-black/70 p-2 md:p-4 rounded-lg text-center z-10"
-            whileInView={{ opacity: 1, x: 0, y: 0 }}
-            initial={{ opacity: 0, x: -50, y: -50 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            viewport={{ once: false, amount: 0.2 }}
-          >
-            <h2 className="text-xl md:text-2xl font-bold">10+</h2>
-            <p className="text-gray-400 text-xs lg:text-sm">
-              Projects Completed
+        {/* Content */}
+        <div className="lg:col-span-7 space-y-6">
+          <div>
+            <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-4">
+              About Me
+            </h2>
+            <p className="text-text-secondary leading-relaxed">
+              I'm a BS Computer Science student building full-stack web applications and practical AI/ML solutions. I work across frontend interfaces, backend APIs, vector search, and predictive modeling.
             </p>
-          </motion.div>
-
-          <motion.div
-            className="absolute bottom-[-20px] right-[-20px] bg-black/70 p-2 lg:p-4 rounded-lg text-center z-10"
-            whileInView={{ opacity: 1, x: 0, y: 0 }}
-            initial={{ opacity: 0, x: 50, y: 50 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            viewport={{ once: false, amount: 0.2 }}
-          >
-            <h2 className="text-xl md:text-2xl font-bold">1</h2>
-            <p className="text-gray-400 text-xs lg:text-sm">
-              Years of Experience
+            <p className="text-text-secondary leading-relaxed mt-4">
+              My core stack spans React.js, Next.js, TypeScript, Tailwind CSS, NestJS, Prisma, PostgreSQL alongside Python, FastAPI, Scikit-learn, Pandas, ChromaDB, and FastEmbed.
             </p>
-          </motion.div>
-        </motion.div>
+          </div>
 
-        <motion.div
-          className="flex-1 space-y-6"
-          whileInView={{ opacity: 1, x: 0 }}
-          initial={{ opacity: 0, x: 50 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          viewport={{ once: false, amount: 0.2 }}
-        >
-          <h1 className="text-2xl xl:text-4xl font-bold">
-            Front-End Developer @ The Dev Corporate | Freelancer | Developing
-            Scalable Websites
-          </h1>
+          {/* Skills Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div className="p-4 rounded border border-slate-800 bg-dark-surface">
+              <h3 className="font-semibold text-sm text-accent-blue mb-2">
+                Frontend & Full-Stack
+              </h3>
+              <p className="text-xs text-text-secondary">
+                Next.js, React, TypeScript, NestJS, Prisma, PostgreSQL
+              </p>
+            </div>
 
-          <p className="text-gray-300 text-base xl:text-xl leading-relaxed text-justify">
-            As a Front-End Developer at The Dev Corporate, I built responsive
-            and dynamic web applications using React, Next.js, Redux, Tailwind
-            CSS and Material UI. Now freelancing, I help clients create
-            optimized, interactive interfaces.
-          </p>
+            <div className="p-4 rounded border border-slate-800 bg-dark-surface">
+              <h3 className="font-semibold text-sm text-accent-blue mb-2">
+                RAG & Vector AI
+              </h3>
+              <p className="text-xs text-text-secondary">
+                Python, FastAPI, ChromaDB, FastEmbed, Citation QA
+              </p>
+            </div>
 
-          <p className="text-gray-300 text-base xl:text-lg leading-relaxed text-justify">
-            I specialize in building scalable front-end architectures,
-            implementing modern UI/UX designs, and ensuring seamless integration
-            with backend services. My focus is on creating high-performance,
-            maintainable, and visually appealing applications.
-          </p>
-        </motion.div>
-      </div>
+            <div className="p-4 rounded border border-slate-800 bg-dark-surface sm:col-span-2">
+              <h3 className="font-semibold text-sm text-accent-blue mb-2">
+                Data & ML
+              </h3>
+              <p className="text-xs text-text-secondary">
+                Pandas, NumPy, Scikit-learn, Matplotlib, Gradio
+              </p>
+            </div>
+          </div>
+        </div>
+      </motion.div>
     </section>
   );
 }

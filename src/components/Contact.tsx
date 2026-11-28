@@ -1,7 +1,6 @@
 "use client";
-
 import { useRef, useState } from "react";
-import { Mail, Phone, MapPin, Github, Linkedin, Send } from "lucide-react";
+import { Mail, Github, Linkedin, Send } from "lucide-react";
 import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
 
@@ -15,7 +14,8 @@ export default function ContactSection() {
     if (!formRef.current) return;
     setLoading(true);
 
-    emailjs.sendForm(
+    emailjs
+      .sendForm(
         process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
         process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
         formRef.current,
@@ -23,166 +23,137 @@ export default function ContactSection() {
       )
       .then(
         () => {
-          setSuccess("Message sent successfully!");
+          setSuccess("Message sent.");
           formRef.current?.reset();
           setLoading(false);
+          setTimeout(() => setSuccess(""), 3000);
         },
         (error) => {
-          setSuccess("Oops! Something went wrong.");
-          console.log("EmailJS error:", error);
+          setSuccess("Something went wrong.");
+          console.error("EmailJS error:", error);
           setLoading(false);
+          setTimeout(() => setSuccess(""), 3000);
         }
       );
   };
 
   return (
-    <motion.section
-      className="bg-black text-white py-28 md:py-30 px-4 sm:px-6 lg:px-16"
-      id="contact"
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
-      viewport={{ once: false }}
-    >
+    <section className="py-20 px-6 md:px-16 max-w-6xl mx-auto" id="contact">
       <motion.div
-        className="max-w-6xl mx-auto text-center mb-10 sm:mb-12"
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.9, delay: 0.2 }}
-        viewport={{ once: false }}
+        transition={{ duration: 0.5 }}
+        viewport={{ once: true }}
+        className="mb-12 text-center"
       >
-        <button className="border border-white px-4 py-1 rounded-full text-sm mb-4">
-          Get In Touch
-        </button>
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2 sm:mb-3">
-          Let’s Discuss Your Project
+        <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-3">
+          Let's Connect
         </h2>
-        <p className="text-gray-400 text-sm sm:text-base">
-          Have a project in mind or want to discuss potential opportunities? I’d
-          love to hear from you.
+        <p className="text-text-secondary text-sm md:text-base">
+          Have a project or idea? Feel free to reach out.
         </p>
       </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 max-w-6xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto">
         <motion.div
-          className="space-y-6"
-          initial={{ opacity: 0, x: -50 }}
+          initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          viewport={{ once: false }}
+          transition={{ duration: 0.5 }}
+          viewport={{ once: true }}
+          className="space-y-6"
         >
-          <h3 className="font-semibold text-lg md:text-xl mb-2">
-            Contact Information
-          </h3>
-          <div className="space-y-4">
-            <div className="flex items-center gap-3 bg-gray-900 p-3 sm:p-4 rounded-lg">
-              <a
-                href="https://mail.google.com/mail/?view=cm&fs=1&to=zaeemsheikh102@gmail.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center space-x-2 cursor-pointer hover:text-blue-500 transition"
-              >
-                <Mail className="w-5 h-5 text-gray-400" />
-                <span className="text-sm sm:text-base">
-                  zaeemsheikh102@gmail.com
-                </span>
-              </a>
-            </div>
-            <div className="flex items-center gap-3 bg-gray-900 p-3 sm:p-4 rounded-lg">
-              <Phone className="w-5 h-5 text-gray-400" />
-              <span className="text-sm sm:text-base">+92 341 4009812</span>
-            </div>
-            <div className="flex items-center gap-3 bg-gray-900 p-3 sm:p-4 rounded-lg">
-              <MapPin className="w-5 h-5 text-gray-400" />
-              <span className="text-sm sm:text-base">Lahore, Pakistan</span>
-            </div>
-          </div>
-
           <div>
-            <h3 className="font-semibold text-lg md:text-xl mb-2">
-              Connect With Me
+            <h3 className="font-semibold text-text-primary mb-4">
+              Contact Information
             </h3>
-            <div className="flex gap-3 sm:gap-4">
+            <a
+              href="mailto:zaeemsheikh102@gmail.com"
+              className="flex items-center gap-3 text-text-secondary hover:text-accent-blue transition"
+            >
+              <Mail className="w-5 h-5" />
+              <span className="text-sm">zaeemsheikh102@gmail.com</span>
+            </a>
+          </div>
+          <div>
+            <h3 className="font-semibold text-text-primary mb-4">Connect</h3>
+            <div className="flex gap-4">
               <a
                 href="https://github.com/MuhammadZaeem500"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-gray-900 p-3 sm:p-3.5 rounded-full hover:bg-gray-700 transition"
+                className="p-3 rounded border border-slate-800 text-text-secondary hover:border-accent-blue hover:text-accent-blue transition"
+                aria-label="GitHub"
               >
-                <Github className="w-5 h-5 sm:w-6 sm:h-6" />
+                <Github className="w-5 h-5" />
               </a>
               <a
                 href="https://www.linkedin.com/in/muhammad-zaeem-sheikh"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-gray-900 p-3 sm:p-3.5 rounded-full hover:bg-gray-700 transition"
+                className="p-3 rounded border border-slate-800 text-text-secondary hover:border-accent-blue hover:text-accent-blue transition"
+                aria-label="LinkedIn"
               >
-                <Linkedin className="w-5 h-5 sm:w-6 sm:h-6" />
+                <Linkedin className="w-5 h-5" />
               </a>
             </div>
           </div>
         </motion.div>
 
         <motion.div
-          className="bg-gray-900 p-5 sm:p-6 md:p-8 rounded-lg"
-          initial={{ opacity: 0, x: 50 }}
+          initial={{ opacity: 0, x: 30 }}
           whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          viewport={{ once: false }}
+          transition={{ duration: 0.5 }}
+          viewport={{ once: true }}
+          className="p-6 rounded border border-slate-800 bg-dark-surface"
         >
-          <h3 className="font-semibold text-lg md:text-xl mb-4">
-            Send Me a Message
+          <h3 className="font-semibold text-text-primary mb-4">
+            Send Message
           </h3>
-          <form ref={formRef} className="space-y-4" onSubmit={handleSubmit}>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+          <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <input
                 type="text"
                 name="user_name"
-                placeholder="Your name"
-                className="w-full p-3 rounded bg-black border border-gray-700 focus:outline-none focus:ring-1 focus:ring-white text-sm sm:text-base"
+                placeholder="Name"
+                className="px-3 py-2 rounded bg-dark-bg border border-slate-800 text-sm"
                 required
               />
               <input
                 type="email"
                 name="user_email"
-                placeholder="Your email"
-                className="w-full p-3 rounded bg-black border border-gray-700 focus:outline-none focus:ring-1 focus:ring-white text-sm sm:text-base"
+                placeholder="Email"
+                className="px-3 py-2 rounded bg-dark-bg border border-slate-800 text-sm"
                 required
               />
             </div>
             <input
               type="text"
               name="subject"
-              placeholder="Subject of your message"
-              className="w-full p-3 rounded bg-black border border-gray-700 focus:outline-none focus:ring-1 focus:ring-white text-sm sm:text-base"
+              placeholder="Subject"
+              className="w-full px-3 py-2 rounded bg-dark-bg border border-slate-800 text-sm"
               required
             />
             <textarea
               name="message"
-              placeholder="Write your message here..."
+              placeholder="Message"
               rows={5}
-              className="w-full p-3 rounded bg-black border border-gray-700 focus:outline-none focus:ring-1 focus:ring-white text-sm sm:text-base"
+              className="w-full px-3 py-2 rounded bg-dark-bg border border-slate-800 text-sm"
               required
-            ></textarea>
-
-            <motion.button
+            />
+            <button
               type="submit"
-              className="w-full flex items-center justify-center gap-2 bg-white text-black font-medium py-3 rounded hover:bg-gray-200 transition text-sm sm:text-base"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              disabled={loading}
+              className="w-full flex items-center justify-center gap-2 bg-accent-blue text-dark-bg font-medium py-2.5 rounded text-sm"
             >
-              <Send className="w-4 h-4 sm:w-5 sm:h-5" />{" "}
-              {loading ? "Sending..." : "Send Message"}
-            </motion.button>
-
+              <Send className="w-4 h-4" />
+              {loading ? "Sending..." : "Send"}
+            </button>
             {success && (
-              <p className="mt-2 text-blue-400 text-sm sm:text-base">
-                {success}
-              </p>
+              <p className="text-xs text-accent-blue">{success}</p>
             )}
           </form>
         </motion.div>
       </div>
-    </motion.section>
+    </section>
   );
 }

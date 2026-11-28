@@ -22,8 +22,8 @@ export default function Navbar() {
   }, []);
 
   const menuItems = [
-    { name: "Home", path: "#home" },
-    { name: "About", path: "#aboutMe" },
+    { name: "Home", path: "#hero" },
+    { name: "About", path: "#about" },
     { name: "Skills", path: "#skills" },
     { name: "Projects", path: "#projects" },
     { name: "Experience", path: "#experience" },
@@ -31,69 +31,74 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="w-full fixed top-0 left-0 z-50 bg-transparent text-white shadow-md backdrop-blur-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
-        <div className="flex items-center space-x-2">
-          <span className="text-lg sm:text-2xl font-mono">{"</>"}</span>
-          <span className="font-bold text-base sm:text-lg cursor-pointer">
-            Muhammad Zaeem
-          </span>
+    <nav className="fixed top-0 w-full z-50 border-b border-slate-800/50 bg-dark-bg/80 backdrop-blur-sm">
+      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+        {/* Logo */}
+        <div className="flex items-center gap-2">
+          <span className="text-sm font-mono text-accent-blue">&lt;/&gt;</span>
+          <span className="text-sm font-semibold text-text-primary">M.Zaeem</span>
         </div>
 
+        {/* Mobile menu button */}
         <button
           ref={menuButtonRef}
-          className="lg:hidden text-2xl focus:outline-none z-20"
+          className="lg:hidden text-lg text-text-primary focus:outline-none"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
+          aria-label="Toggle menu"
         >
           {isMenuOpen ? "✕" : "☰"}
         </button>
 
-        <div className="hidden lg:flex space-x-6 lg:space-x-8 font-semibold">
+        {/* Desktop nav */}
+        <div className="hidden lg:flex items-center gap-8">
           {menuItems.map((item) => (
             <a
               key={item.name}
               href={item.path}
-              className="hover:underline text-sm sm:text-base"
+              className="text-sm text-text-secondary hover:text-text-primary transition duration-200"
             >
               {item.name}
             </a>
           ))}
         </div>
 
-        <div className="hidden lg:flex">
+        {/* Resume button */}
+        <div className="hidden lg:block">
           <a
             href="/CV.pdf"
             download="Muhammad Zaeem Resume.pdf"
-            className="bg-white text-black px-4 py-2 rounded-md font-semibold text-sm sm:text-base hover:bg-gray-200 transition"
+            className="text-xs font-medium px-3 py-2 rounded border border-slate-800 text-accent-blue hover:bg-slate-900/50 transition duration-200"
           >
             Resume
           </a>
         </div>
       </div>
 
+      {/* Mobile menu */}
       {isMenuOpen && (
         <div
           ref={menuRef}
-          className="lg:hidden flex flex-col items-center space-y-4 bg-black text-white font-semibold py-6"
+          className="lg:hidden border-t border-slate-800/50 bg-dark-surface py-4"
         >
-          {menuItems.map((item) => (
+          <div className="px-6 space-y-3 flex flex-col">
+            {menuItems.map((item) => (
+              <a
+                key={item.name}
+                href={item.path}
+                className="text-sm text-text-secondary hover:text-text-primary transition duration-200 py-2"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {item.name}
+              </a>
+            ))}
             <a
-              key={item.name}
-              href={item.path}
-              className="hover:underline text-sm sm:text-base"
-              onClick={() => setIsMenuOpen(false)}
+              href="/CV.pdf"
+              download="Muhammad Zaeem Resume.pdf"
+              className="text-xs font-medium px-3 py-2 rounded border border-slate-800 text-accent-blue hover:bg-slate-900/50 transition duration-200 w-fit mt-2"
             >
-              {item.name}
+              Resume
             </a>
-          ))}
-
-          <a
-            href="/CV.pdf"
-            download="Muhammad Zaeem Resume.pdf"
-            className="bg-white text-black px-4 py-2 rounded-md font-semibold text-sm hover:bg-gray-200 transition"
-          >
-            Resume
-          </a>
+          </div>
         </div>
       )}
     </nav>
