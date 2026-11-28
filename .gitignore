@@ -42,3 +42,14 @@ next-env.d.ts
 
 package-lock.json
 package.json
+
+# macOS metadata files
+.DS_Store
+._*
+
+.DS_Store
+._*
+__pycache__/
+*.py[cod]
+.env
+.env.local
