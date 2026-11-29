@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap");
 
 :root {
   --bg-dark: #090B10;
@@ -16,9 +15,30 @@ html {
 body {
   background-color: var(--bg-dark);
   color: var(--text-primary);
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Font utility classes */
+.font-cairo-play {
+  font-family: var(--font-cairo-play), sans-serif;
+}
+
+.font-montserrat {
+  font-family: var(--font-montserrat), sans-serif;
+}
+
+.font-montserrat-alternates {
+  font-family: var(--font-montserrat-alternates), sans-serif;
+}
+
+.font-rubik-storm {
+  font-family: var(--font-rubik-storm), serif;
+}
+
+.font-science-gothic {
+  font-family: var(--font-science-gothic), sans-serif;
 }
 
 /* Clean, minimal scrollbar */

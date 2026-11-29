@@ -143,7 +143,7 @@ export default function Experience() {
               <ul className="space-y-3">
                 {activeExperience.highlights.map((point, idx) => (
                   <li key={idx} className="flex gap-3 text-sm text-slate-subtle">
-                    <span className="text-sky-cyan font-bold mt-0.5 flex-shrink-0">✓</span>
+                    <span className="text-sky-cyan font-bold mt-0.5 shrink-0">✓</span>
                     <span>{point}</span>
                   </li>
                 ))}

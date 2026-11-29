@@ -17,13 +17,16 @@ export default function About() {
       >
         {/* Profile Image */}
         <div className="lg:col-span-5 flex justify-center">
-          <div className="w-full max-w-sm aspect-square rounded-lg overflow-hidden border border-sky-cyan bg-canvas/50">
+          <motion.div 
+            whileHover={{ y: -4 }}
+            className="w-full max-w-sm aspect-square rounded-lg overflow-hidden border border-sky-cyan bg-canvas/50 transition-all duration-300 cursor-pointer"
+          >
             <img
               src="/Images/Me-Imagined.jpg"
               alt="Muhammad Zaeem"
               className="w-full h-full object-cover"
             />
-          </div>
+          </motion.div>
         </div>
 
         {/* Content */}
@@ -42,32 +45,41 @@ export default function About() {
 
           {/* Skills Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-            <div className="p-4 rounded border border-sky-cyan bg-canvas/50">
+            <motion.div 
+              whileHover={{ y: -4 }}
+              className="p-4 rounded border border-sky-cyan bg-canvas/50 transition-all duration-300 cursor-pointer hover:shadow-lg"
+            >
               <h3 className="font-semibold text-sm text-sky-cyan mb-2">
                 Frontend & Full-Stack
               </h3>
               <p className="text-xs text-slate-subtle">
                 Next.js, React, TypeScript, NestJS, Prisma, PostgreSQL
               </p>
-            </div>
+            </motion.div>
 
-            <div className="p-4 rounded border border-sky-cyan bg-canvas/50">
+            <motion.div 
+              whileHover={{ y: -4 }}
+              className="p-4 rounded border border-sky-cyan bg-canvas/50 transition-all duration-300 cursor-pointer hover:shadow-lg"
+            >
               <h3 className="font-semibold text-sm text-sky-cyan mb-2">
                 RAG & Vector AI
               </h3>
               <p className="text-xs text-slate-subtle">
                 Python, FastAPI, ChromaDB, FastEmbed, Citation QA
               </p>
-            </div>
+            </motion.div>
 
-            <div className="p-4 rounded border border-sky-cyan bg-canvas/50 sm:col-span-2">
+            <motion.div 
+              whileHover={{ y: -4 }}
+              className="p-4 rounded border border-sky-cyan bg-canvas/50 transition-all duration-300 cursor-pointer hover:shadow-lg sm:col-span-2"
+            >
               <h3 className="font-semibold text-sm text-sky-cyan mb-2">
                 Data & ML
               </h3>
               <p className="text-xs text-slate-subtle">
                 Pandas, NumPy, Scikit-learn, Matplotlib, Gradio
               </p>
-            </div>
+            </motion.div>
           </div>
         </div>
       </motion.div>

@@ -127,7 +127,7 @@ export default function ContactSection() {
                 type="text"
                 name="user_name"
                 placeholder="Name"
-                className="px-3 py-2 rounded bg-canvas border border-text-slate-subtle/30 text-sm text-slate-light placeholder-text-slate-subtle/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-cyan focus-visible:border-transparent transition-all duration-200"
+                className="px-3 py-2 rounded bg-canvas border border-text-slate-subtle/30 text-sm text-slate-light placeholder-text-slate-subtle/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-cyan focus-visible:border-sky-cyan focus-visible:scale-[1.01] focus-visible:shadow-lg focus-visible:shadow-sky-cyan/20 transition-all duration-200"
                 required
                 aria-label="Your name"
               />
@@ -135,7 +135,7 @@ export default function ContactSection() {
                 type="email"
                 name="user_email"
                 placeholder="Email"
-                className="px-3 py-2 rounded bg-canvas border border-text-slate-subtle/30 text-sm text-slate-light placeholder-text-slate-subtle/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-cyan focus-visible:border-transparent transition-all duration-200"
+                className="px-3 py-2 rounded bg-canvas border border-text-slate-subtle/30 text-sm text-slate-light placeholder-text-slate-subtle/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-cyan focus-visible:border-sky-cyan focus-visible:scale-[1.01] focus-visible:shadow-lg focus-visible:shadow-sky-cyan/20 transition-all duration-200"
                 required
                 aria-label="Your email"
               />
@@ -146,7 +146,7 @@ export default function ContactSection() {
               type="text"
               name="subject"
               placeholder="Subject"
-              className="w-full px-3 py-2 rounded bg-canvas border border-text-slate-subtle/30 text-sm text-slate-light placeholder-text-slate-subtle/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-cyan focus-visible:border-transparent transition-all duration-200"
+              className="w-full px-3 py-2 rounded bg-canvas border border-text-slate-subtle/30 text-sm text-slate-light placeholder-text-slate-subtle/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-cyan focus-visible:border-sky-cyan focus-visible:scale-[1.01] focus-visible:shadow-lg focus-visible:shadow-sky-cyan/20 transition-all duration-200"
               required
               aria-label="Message subject"
             />
@@ -194,9 +194,9 @@ export default function ContactSection() {
                 }`}
               >
                 {status === "success" ? (
-                  <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
                 ) : (
-                  <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                  <AlertCircle className="w-4 h-4 shrink-0" />
                 )}
                 <span>{statusMessage}</span>
               </motion.div>
