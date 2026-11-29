@@ -1,27 +1,23 @@
-// Project Details Types
-export interface ProjectImplementation {
+export interface ProjectDetailsProps {
+  projectId: number;
+}
+
+export interface ProjectImplementationItem {
   title: string;
   desc: string;
 }
 
-export interface ProjectStackItem {
+export interface ProjectStackGroup {
   title: string;
   items: string[];
 }
 
-export interface ProjectDetail {
+export interface ProjectDetailEntry {
   title: string;
   liveUrl?: string;
   githubUrl?: string;
-  implementations: ProjectImplementation[];
-  stack: ProjectStackItem[];
+  implementations: ProjectImplementationItem[];
+  stack: ProjectStackGroup[];
 }
 
-export interface ProjectDetailsRecord {
-  [key: number]: ProjectDetail;
-}
-
-// Component Props
-export interface ProjectDetailsProps {
-  projectId: number | null;
-}
+export type ProjectDetailsRecord = Record<number, ProjectDetailEntry>;

@@ -90,8 +90,8 @@ const FILTERS = [
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState("all");
-  const [selectedProjectId, setSelectedProjectId] = useState(null);
-  const [failedImages, setFailedImages] = useState({});
+  const [selectedProjectId, setSelectedProjectId] = useState<number | null>(null);
+  const [failedImages, setFailedImages] = useState<Record<number, boolean>>({});
 
   const filteredProjects = useMemo(() => {
     if (activeFilter === "all") return PROJECTS;
