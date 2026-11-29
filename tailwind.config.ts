@@ -10,24 +10,29 @@ const config: Config = {
     extend: {
       fontFamily: {
         'space-grotesk': ['"Space Grotesk"', 'sans-serif'],
+        'cairo-play': ['"Cairo Play"', 'sans-serif'],
+        'montserrat-alternates': ['"Montserrat Alternates"', 'sans-serif'],
+        'montserrat': ['"Montserrat"', 'sans-serif'],
+        'rubik-storm': ['"Rubik Storm"', 'sans-serif'],
+        'science-gothic': ['"Science Gothic"', 'sans-serif'],
       },
       colors: {
         // Base Canvas - Very Dark Navy/Blue
         'canvas': '#090B10',              // Primary background - ultra dark
         'canvas-dark': '#0F172A',         // Slightly lighter variant
-        
+
         // Interactive Accent - Sky Cyan
         'sky-cyan': '#0EA5E9',            // Primary accent for buttons, borders, active links
         'sky-cyan-dark': '#0284C7',       // Hover state - darker cyan
         'sky-cyan-light': '#06B6D4',      // Secondary accents
-        
+
         // Typography Palette
         'slate-light': '#F8FAFC',         // Primary text (white/near-white)
         'slate-subtle': '#94A3B8',        // Secondary text (light gray)
         'text-primary': '#F8FAFC',        // Headings
         'text-secondary': '#E2E8F0',      // Body text
         'text-muted': '#94A3B8',          // Muted text
-        
+
         // Legacy Support & Backward Compatibility
         'bg-dark': '#090B10',
         'bg-darker': '#050812',

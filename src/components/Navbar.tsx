@@ -36,7 +36,7 @@ export default function Navbar() {
         {/* Logo */}
         <div className="flex items-center gap-2">
           <span className="text-sm font-mono text-sky-cyan">&lt;/&gt;</span>
-          <span className="text-sm font-semibold text-slate-light">M.Zaeem</span>
+          <span className="text-sm font-semibold text-slate-light font-montserrat-alternates">M.Zaeem</span>
         </div>
 
         {/* Mobile menu button */}
@@ -55,7 +55,7 @@ export default function Navbar() {
             <a
               key={item.name}
               href={item.path}
-              className="text-sm text-slate-subtle hover:text-slate-light transition duration-200"
+              className="text-sm text-slate-subtle hover:text-slate-light transition duration-200 font-montserrat-alternates font-medium"
             >
               {item.name}
             </a>
@@ -67,7 +67,7 @@ export default function Navbar() {
           <a
             href="/CV.pdf"
             download="Muhammad Zaeem Resume.pdf"
-            className="text-xs font-medium px-3 py-2 rounded border border-sky-cyan text-sky-cyan hover:bg-sky-cyan/5 focus-visible:ring-2 focus-visible:ring-sky-cyan transition duration-200"
+            className="text-xs font-medium px-3 py-2 rounded border border-sky-cyan text-sky-cyan hover:bg-sky-cyan/5 focus-visible:ring-2 focus-visible:ring-sky-cyan transition duration-200 font-montserrat-alternates"
           >
             Resume
           </a>
@@ -85,7 +85,7 @@ export default function Navbar() {
               <a
                 key={item.name}
                 href={item.path}
-                className="text-sm text-slate-subtle hover:text-slate-light transition duration-200 py-2"
+                className="text-sm text-slate-subtle hover:text-slate-light transition duration-200 py-2 font-montserrat-alternates font-medium"
                 onClick={() => setIsMenuOpen(false)}
               >
                 {item.name}
@@ -94,7 +94,7 @@ export default function Navbar() {
             <a
               href="/CV.pdf"
               download="Muhammad Zaeem Resume.pdf"
-              className="text-xs font-medium px-3 py-2 rounded border border-sky-cyan text-sky-cyan hover:bg-canvas/50 transition duration-200 w-fit mt-2"
+              className="text-xs font-medium px-3 py-2 rounded border border-sky-cyan text-sky-cyan hover:bg-canvas/50 transition duration-200 w-fit mt-2 font-montserrat-alternates"
             >
               Resume
             </a>

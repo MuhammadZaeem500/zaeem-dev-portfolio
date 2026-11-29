@@ -32,13 +32,13 @@ export default function About() {
         {/* Content */}
         <div className="lg:col-span-7 space-y-6">
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-light mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-light mb-4 font-cairo-play">
               About Me
             </h2>
-            <p className="text-slate-subtle leading-relaxed">
+            <p className="text-slate-subtle leading-relaxed font-montserrat">
               I&apos;m a BS Computer Science student building full-stack web applications and practical AI/ML solutions. I work across frontend interfaces, backend APIs, vector search, and predictive modeling.
             </p>
-            <p className="text-slate-subtle leading-relaxed mt-4">
+            <p className="text-slate-subtle leading-relaxed mt-4 font-montserrat">
               My core stack spans React.js, Next.js, TypeScript, Tailwind CSS, NestJS, Prisma, PostgreSQL alongside Python, FastAPI, Scikit-learn, Pandas, ChromaDB, and FastEmbed.
             </p>
           </div>
@@ -49,7 +49,7 @@ export default function About() {
               whileHover={{ y: -4 }}
               className="p-4 rounded border border-sky-cyan bg-canvas/50 transition-all duration-300 cursor-pointer hover:shadow-lg"
             >
-              <h3 className="font-semibold text-sm text-sky-cyan mb-2">
+              <h3 className="font-semibold text-sm text-sky-cyan mb-2 font-montserrat-alternates">
                 Frontend & Full-Stack
               </h3>
               <p className="text-xs text-slate-subtle">
@@ -61,7 +61,7 @@ export default function About() {
               whileHover={{ y: -4 }}
               className="p-4 rounded border border-sky-cyan bg-canvas/50 transition-all duration-300 cursor-pointer hover:shadow-lg"
             >
-              <h3 className="font-semibold text-sm text-sky-cyan mb-2">
+              <h3 className="font-semibold text-sm text-sky-cyan mb-2 font-montserrat-alternates">
                 RAG & Vector AI
               </h3>
               <p className="text-xs text-slate-subtle">
@@ -73,7 +73,7 @@ export default function About() {
               whileHover={{ y: -4 }}
               className="p-4 rounded border border-sky-cyan bg-canvas/50 transition-all duration-300 cursor-pointer hover:shadow-lg sm:col-span-2"
             >
-              <h3 className="font-semibold text-sm text-sky-cyan mb-2">
+              <h3 className="font-semibold text-sm text-sky-cyan mb-2 font-montserrat-alternates">
                 Data & ML
               </h3>
               <p className="text-xs text-slate-subtle">
