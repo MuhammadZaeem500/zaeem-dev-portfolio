@@ -15,30 +15,8 @@ html {
 body {
   background-color: var(--bg-dark);
   color: var(--text-primary);
-  font-family: var(--font-space-grotesk), "Montserrat", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-/* Font utility classes */
-.font-cairo-play {
-  font-family: var(--font-cairo-play), "Cairo Play", sans-serif;
-}
-
-.font-montserrat {
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
-}
-
-.font-montserrat-alternates {
-  font-family: var(--font-montserrat-alternates), "Montserrat Alternates", sans-serif;
-}
-
-.font-rubik-storm {
-  font-family: var(--font-rubik-storm), "Rubik Storm", serif;
-}
-
-.font-science-gothic {
-  font-family: var(--font-science-gothic), "Science Gothic", sans-serif;
 }
 
 /* Clean, minimal scrollbar */
