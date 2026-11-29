@@ -22,7 +22,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>       
-       <body className={spaceGrotesk.className}>{children}</body>
+       <body className={`${spaceGrotesk.className} bg-canvas bg-grid text-slate-light`}>
+         {children}
+       </body>
     </html>
   );
 }
