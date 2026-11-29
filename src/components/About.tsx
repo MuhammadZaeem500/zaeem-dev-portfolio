@@ -33,7 +33,7 @@ export default function About() {
               About Me
             </h2>
             <p className="text-slate-subtle leading-relaxed">
-              I'm a BS Computer Science student building full-stack web applications and practical AI/ML solutions. I work across frontend interfaces, backend APIs, vector search, and predictive modeling.
+              I&apos;m a BS Computer Science student building full-stack web applications and practical AI/ML solutions. I work across frontend interfaces, backend APIs, vector search, and predictive modeling.
             </p>
             <p className="text-slate-subtle leading-relaxed mt-4">
               My core stack spans React.js, Next.js, TypeScript, Tailwind CSS, NestJS, Prisma, PostgreSQL alongside Python, FastAPI, Scikit-learn, Pandas, ChromaDB, and FastEmbed.

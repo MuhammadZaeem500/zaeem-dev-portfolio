@@ -49,10 +49,10 @@ export default function ContactSection() {
         className="mb-16 text-center"
       >
         <h2 className="text-3xl md:text-4xl font-bold text-slate-light mb-3 tracking-tight">
-          Let's Connect
+          Let&apos;s Connect
         </h2>
         <p className="text-slate-subtle text-sm md:text-base max-w-prose mx-auto">
-          Have a project, idea, or just want to chat? I'd love to hear from you.
+          Have a project, idea, or just want to chat? I&apos;d love to hear from you.
           Reach out through the form below or via email.
         </p>
       </motion.div>

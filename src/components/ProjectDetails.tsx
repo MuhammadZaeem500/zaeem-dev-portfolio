@@ -1,10 +1,10 @@
 "use client";
 import { motion } from "framer-motion";
-import { ProjectDetailsProps } from "@/types";
+import { ProjectDetailsProps, ProjectDetailsRecord } from "@/types";
 
 export default function ProjectDetails({ projectId }: ProjectDetailsProps) {
   const getProjectDetails = (id: number) => {
-    const details: Record<number, any> = {
+    const details: ProjectDetailsRecord = {
       1: {
         title: "Ethan Suero",
         liveUrl: "http://ethan-suero-chi.vercel.app/",
