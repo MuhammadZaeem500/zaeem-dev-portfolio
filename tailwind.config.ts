@@ -9,11 +9,11 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        'space-grotesk': ['var(--font-space-grotesk)', 'sans-serif'],
-        'cairo-play': ['var(--font-cairo-play)', 'sans-serif'],
-        'montserrat-alternates': ['var(--font-montserrat-alternates)', 'sans-serif'],
-        'montserrat': ['var(--font-montserrat)', 'sans-serif'],
-        'rubik-storm': ['var(--font-rubik-storm)', 'serif'],
+        'space-grotesk': ['var(--font-space-grotesk)', 'Space Grotesk', 'sans-serif'],
+        'cairo-play': ['var(--font-cairo-play)', 'Cairo Play', 'sans-serif'],
+        'montserrat-alternates': ['var(--font-montserrat-alternates)', 'Montserrat Alternates', 'sans-serif'],
+        'montserrat': ['var(--font-montserrat)', 'Montserrat', 'sans-serif'],
+        'rubik-storm': ['var(--font-rubik-storm)', 'Rubik Storm', 'serif'],
       },
       colors: {
         'canvas': '#090B10',
