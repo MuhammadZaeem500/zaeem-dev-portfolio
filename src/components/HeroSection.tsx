@@ -39,7 +39,7 @@ export default function HeroSection() {
       >
         {/* Badge */}
         <motion.div variants={itemVariants} className="inline-block">
-          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold text-accent-blue bg-accent-blue/5 border border-accent-blue/20 tracking-wide">
+          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold text-sky-cyan bg-sky-cyan/5 border border-sky-cyan tracking-wide">
             JUNIOR AI DEVELOPER
           </span>
         </motion.div>
@@ -47,7 +47,7 @@ export default function HeroSection() {
         {/* Main Heading */}
         <motion.h1
           variants={itemVariants}
-          className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-text-primary leading-tight"
+          className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-slate-light leading-tight"
         >
           Full-Stack & AI Engineer
         </motion.h1>
@@ -55,7 +55,7 @@ export default function HeroSection() {
         {/* Subheading */}
         <motion.p
           variants={itemVariants}
-          className="text-sm md:text-base text-text-secondary max-w-2xl mx-auto leading-relaxed"
+          className="text-sm md:text-base text-slate-subtle max-w-2xl mx-auto leading-relaxed"
         >
           Building responsive web applications and RAG systems with Next.js, React, TypeScript, Python, and FastAPI. Turning complex problems into elegant, production-ready solutions.
         </motion.p>
@@ -67,13 +67,13 @@ export default function HeroSection() {
         >
           <a
             href="#projects"
-            className="px-5 py-2.5 rounded bg-accent-blue text-dark-bg text-sm font-medium hover:bg-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 transition-colors duration-200 w-full sm:w-auto text-center"
+            className="px-5 py-2.5 rounded bg-sky-cyan text-canvas text-sm font-medium hover:bg-sky-cyan-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-cyan transition-colors duration-200 w-full sm:w-auto text-center"
           >
             View Projects
           </a>
           <a
             href="#experience"
-            className="px-5 py-2.5 rounded border border-slate-800 text-accent-blue text-sm font-medium hover:border-accent-blue hover:bg-accent-blue/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 transition-colors duration-200 w-full sm:w-auto text-center"
+            className="px-5 py-2.5 rounded border border-sky-cyan text-sky-cyan text-sm font-medium hover:border-sky-cyan hover:bg-sky-cyan/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-cyan transition-colors duration-200 w-full sm:w-auto text-center"
           >
             Experience
           </a>
@@ -81,7 +81,7 @@ export default function HeroSection() {
             href="/CV.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 py-2.5 rounded border border-slate-800 text-text-secondary text-sm font-medium hover:text-text-primary hover:border-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 transition-colors duration-200 w-full sm:w-auto text-center"
+            className="px-5 py-2.5 rounded border border-sky-cyan text-slate-subtle text-sm font-medium hover:text-slate-light hover:border-sky-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-cyan transition-colors duration-200 w-full sm:w-auto text-center"
           >
             Resume
           </a>

@@ -17,7 +17,7 @@ export default function About() {
       >
         {/* Profile Image */}
         <div className="lg:col-span-5 flex justify-center">
-          <div className="w-full max-w-sm aspect-square rounded-lg overflow-hidden border border-slate-800 bg-dark-surface">
+          <div className="w-full max-w-sm aspect-square rounded-lg overflow-hidden border border-sky-cyan bg-canvas/50">
             <img
               src="/Images/Me-Imagined.jpg"
               alt="Muhammad Zaeem"
@@ -29,42 +29,42 @@ export default function About() {
         {/* Content */}
         <div className="lg:col-span-7 space-y-6">
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-light mb-4">
               About Me
             </h2>
-            <p className="text-text-secondary leading-relaxed">
+            <p className="text-slate-subtle leading-relaxed">
               I'm a BS Computer Science student building full-stack web applications and practical AI/ML solutions. I work across frontend interfaces, backend APIs, vector search, and predictive modeling.
             </p>
-            <p className="text-text-secondary leading-relaxed mt-4">
+            <p className="text-slate-subtle leading-relaxed mt-4">
               My core stack spans React.js, Next.js, TypeScript, Tailwind CSS, NestJS, Prisma, PostgreSQL alongside Python, FastAPI, Scikit-learn, Pandas, ChromaDB, and FastEmbed.
             </p>
           </div>
 
           {/* Skills Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-            <div className="p-4 rounded border border-slate-800 bg-dark-surface">
-              <h3 className="font-semibold text-sm text-accent-blue mb-2">
+            <div className="p-4 rounded border border-sky-cyan bg-canvas/50">
+              <h3 className="font-semibold text-sm text-sky-cyan mb-2">
                 Frontend & Full-Stack
               </h3>
-              <p className="text-xs text-text-secondary">
+              <p className="text-xs text-slate-subtle">
                 Next.js, React, TypeScript, NestJS, Prisma, PostgreSQL
               </p>
             </div>
 
-            <div className="p-4 rounded border border-slate-800 bg-dark-surface">
-              <h3 className="font-semibold text-sm text-accent-blue mb-2">
+            <div className="p-4 rounded border border-sky-cyan bg-canvas/50">
+              <h3 className="font-semibold text-sm text-sky-cyan mb-2">
                 RAG & Vector AI
               </h3>
-              <p className="text-xs text-text-secondary">
+              <p className="text-xs text-slate-subtle">
                 Python, FastAPI, ChromaDB, FastEmbed, Citation QA
               </p>
             </div>
 
-            <div className="p-4 rounded border border-slate-800 bg-dark-surface sm:col-span-2">
-              <h3 className="font-semibold text-sm text-accent-blue mb-2">
+            <div className="p-4 rounded border border-sky-cyan bg-canvas/50 sm:col-span-2">
+              <h3 className="font-semibold text-sm text-sky-cyan mb-2">
                 Data & ML
               </h3>
-              <p className="text-xs text-text-secondary">
+              <p className="text-xs text-slate-subtle">
                 Pandas, NumPy, Scikit-learn, Matplotlib, Gradio
               </p>
             </div>

@@ -137,7 +137,7 @@ export default function ProjectDetails({ projectId }: ProjectDetailsProps) {
   if (!details) {
     return (
       <div className="text-center py-8">
-        <p className="text-text-secondary">Details coming soon...</p>
+        <p className="text-slate-subtle">Details coming soon...</p>
       </div>
     );
   }
@@ -145,14 +145,14 @@ export default function ProjectDetails({ projectId }: ProjectDetailsProps) {
   return (
     <div className="space-y-8">
       <div className="space-y-4">
-        <h2 className="text-2xl md:text-3xl font-bold text-text-primary">{details.title}</h2>
+        <h2 className="text-2xl md:text-3xl font-bold text-slate-light">{details.title}</h2>
         <div className="flex flex-wrap gap-3">
           {details.liveUrl && (
             <a
               href={details.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded text-sm font-medium bg-accent-blue text-dark-bg hover:bg-blue-500 transition"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded text-sm font-medium bg-sky-cyan text-canvas hover:bg-sky-cyan-dark transition"
             >
               Live Demo <span>↗</span>
             </a>
@@ -162,7 +162,7 @@ export default function ProjectDetails({ projectId }: ProjectDetailsProps) {
               href={details.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded text-sm font-medium border border-slate-800 text-accent-blue hover:border-accent-blue transition"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded text-sm font-medium border border-sky-cyan text-sky-cyan hover:border-sky-cyan transition"
             >
               Source Code <span>↗</span>
             </a>
@@ -171,37 +171,37 @@ export default function ProjectDetails({ projectId }: ProjectDetailsProps) {
       </div>
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-        <h3 className="text-lg font-bold text-text-primary mb-4">Key Implementations</h3>
+        <h3 className="text-lg font-bold text-slate-light mb-4">Key Implementations</h3>
         <ul className="space-y-3">
           {details.implementations.map((item, i) => (
             <motion.li
               key={i}
-              className="p-3 rounded border border-slate-800 bg-dark-bg text-text-secondary text-sm"
+              className="p-3 rounded border border-sky-cyan bg-canvas text-slate-subtle text-sm"
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.3, delay: i * 0.05 }}
             >
-              <strong className="text-accent-blue">{item.title}</strong> – {item.desc}
+              <strong className="text-sky-cyan">{item.title}</strong> – {item.desc}
             </motion.li>
           ))}
         </ul>
       </motion.div>
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }}>
-        <h3 className="text-lg font-bold text-text-primary mb-4">Technical Stack</h3>
+        <h3 className="text-lg font-bold text-slate-light mb-4">Technical Stack</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {details.stack.map((stack, i) => (
             <motion.div
               key={i}
-              className="p-4 rounded border border-slate-800 bg-dark-bg"
+              className="p-4 rounded border border-sky-cyan bg-canvas"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: i * 0.08 }}
             >
-              <h4 className="font-semibold text-accent-blue text-sm mb-2">{stack.title}</h4>
+              <h4 className="font-semibold text-sky-cyan text-sm mb-2">{stack.title}</h4>
               <div className="flex flex-wrap gap-2">
                 {stack.items.map((item) => (
-                  <span key={item} className="px-2.5 py-1 rounded text-xs bg-dark-bg border border-slate-800 text-text-secondary">
+                  <span key={item} className="px-2.5 py-1 rounded text-xs bg-canvas border border-sky-cyan text-slate-subtle">
                     {item}
                   </span>
                 ))}

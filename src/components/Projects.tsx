@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import ProjectDetails from "./ProjectDetails";
+import { CheckSquare2, Square } from "lucide-react";
 
 const PROJECTS = [
   {
@@ -100,61 +101,92 @@ export default function Projects() {
   return (
     <section id="projects" className="py-20 px-6 md:px-16 max-w-6xl mx-auto">
       <div className="mb-16">
-        <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-3">Featured Projects</h2>
-        <p className="text-text-secondary text-sm md:text-base">Work across frontend, full-stack, and AI / machine learning.</p>
+        <h2 className="text-3xl md:text-4xl font-bold text-slate-light mb-3">Featured Projects</h2>
+        <p className="text-slate-subtle text-sm md:text-base">Work across frontend, full-stack, and AI / machine learning.</p>
       </div>
 
       <div className="mb-12 flex flex-wrap gap-2">
-        {FILTERS.map((f) => (
-          <button
-            key={f.key}
-            onClick={() => setActiveFilter(f.key)}
-            className={`px-4 py-2 rounded text-sm font-medium transition duration-200 \${activeFilter === f.key ? "bg-accent-blue text-dark-bg" : "border border-slate-800 text-text-secondary hover:border-slate-700"}`}
-          >
-            {f.label}
-          </button>
-        ))}
+        {FILTERS.map((f) => {
+          const isActive = activeFilter === f.key;
+          return (
+            <button
+              key={f.key}
+              onClick={() => setActiveFilter(f.key)}
+              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded text-sm font-medium transition duration-200 border ${
+                isActive
+                  ? "border-sky-cyan bg-sky-cyan/10"
+                  : "border-text-slate-subtle/30 hover:border-sky-cyan"
+              }`}
+            >
+              {isActive ? (
+                <CheckSquare2 className="w-4 h-4 text-sky-cyan" />
+              ) : (
+                <Square className="w-4 h-4 text-slate-subtle/50" />
+              )}
+              <span className={isActive ? "text-sky-cyan font-semibold" : "text-slate-subtle"}>
+                {f.label}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       <div className="space-y-20">
         {filteredProjects.map((p, i) => (
-          <motion.div
+          <motion.section
             key={p.id}
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             viewport={{ once: true }}
-            className="space-y-6"
+            className={`${i % 2 === 0 ? "flex justify-start" : "flex justify-end"}`}
           >
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-              <div className={i % 2 ? "lg:order-2" : ""}>
-                <div className="aspect-video rounded border border-text-secondary/30 bg-dark-surface overflow-hidden flex items-center justify-center group">
+            <div
+              className={`w-full lg:w-1/2 space-y-6 p-6 md:p-8 rounded border transition duration-300 ${
+                activeFilter === "all" || p.category === activeFilter
+                  ? "border-sky-cyan bg-sky-cyan/5"
+                  : "border-transparent"
+              }`}
+            >
+              <div className="space-y-6">
+                {/* Image */}
+                <div className="aspect-video rounded border border-text-slate-subtle/30 bg-canvas/50 overflow-hidden flex items-center justify-center group">
                   {!failedImages[p.id] ? (
                     <img src={p.image} alt={p.title} onError={() => setFailedImages((prev) => ({ ...prev, [p.id]: true }))} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
                   ) : (
                     <div className="text-center space-y-2">
-                      <p className="text-sm text-text-secondary">Image unavailable</p>
-                      <p className="text-xs text-text-secondary/60">{p.title}</p>
+                      <p className="text-sm text-slate-subtle">Image unavailable</p>
+                      <p className="text-xs text-slate-subtle/60">{p.title}</p>
                     </div>
                   )}
                 </div>
-              </div>
-              <div className={`space-y-4 \${i % 2 ? "lg:order-1" : ""}`}>
-                <h3 className="text-2xl md:text-3xl font-bold text-text-primary">{p.title}</h3>
-                <p className="text-text-secondary leading-relaxed text-sm md:text-base">{p.description}</p>
-                <div className="flex flex-wrap gap-2">
-                  <button onClick={() => setSelectedProjectId(p.id)} className="inline-flex items-center gap-2 px-4 py-2 rounded text-sm font-medium bg-accent-blue text-dark-bg hover:opacity-90 transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue">View Project <span>→</span></button>
-                  {p.liveUrl && (
-                    <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-3 py-2 rounded border border-text-secondary text-text-secondary text-sm font-medium hover:border-accent-blue hover:text-accent-blue transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue">Live</a>
-                  )}
-                  {p.githubUrl && (
-                    <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-3 py-2 rounded border border-text-secondary text-text-secondary text-sm font-medium hover:border-accent-blue hover:text-accent-blue transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue">Code</a>
-                  )}
+
+                {/* Content */}
+                <div className="space-y-4">
+                  <h3 className="text-2xl md:text-3xl font-bold text-slate-light">{p.title}</h3>
+                  <p className="text-slate-subtle leading-relaxed text-sm md:text-base">{p.description}</p>
+                  <div className="flex flex-wrap gap-2">
+                    <button onClick={() => setSelectedProjectId(p.id)} className="inline-flex items-center gap-2 px-4 py-2 rounded text-sm font-medium bg-sky-cyan text-canvas hover:opacity-90 transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-cyan">View Project <span>→</span></button>
+                    {p.liveUrl && (
+                      <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-3 py-2 rounded border border-text-slate-subtle text-slate-subtle text-sm font-medium hover:border-sky-cyan hover:text-sky-cyan transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-cyan">Live</a>
+                    )}
+                    {p.githubUrl && (
+                      <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-3 py-2 rounded border border-text-slate-subtle text-slate-subtle text-sm font-medium hover:border-sky-cyan hover:text-sky-cyan transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-cyan">Code</a>
+                    )}
+                  </div>
+                </div>
+
+                {/* Tech Stack */}
+                <div className="flex flex-wrap gap-2 pt-4 border-t border-text-slate-subtle/20">
+                  {p.tech.map((t) => (
+                    <span key={t} className="px-2.5 py-1 rounded text-xs font-medium bg-canvas border border-text-slate-subtle/20 text-slate-subtle hover:border-sky-cyan hover:text-sky-cyan transition-colors duration-200">
+                      {t}
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>
-            <div className="flex flex-wrap gap-2 pt-4 border-t border-text-secondary/20">{p.tech.map((t) => <span key={t} className="px-2.5 py-1 rounded text-xs font-medium bg-dark-bg border border-text-secondary/20 text-text-secondary hover:border-accent-blue hover:text-accent-blue transition-colors duration-200">{t}</span>)}</div>
-          </motion.div>
+          </motion.section>
         ))}
       </div>
 
@@ -165,16 +197,16 @@ export default function Projects() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedProjectId(null)}
-            className="fixed inset-0 z-50 bg-dark-bg/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+            className="fixed inset-0 z-50 bg-canvas/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
           >
             <motion.div
               initial={{ scale: 0.95 }}
               animate={{ scale: 1 }}
               exit={{ scale: 0.95 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl rounded border border-text-secondary/30 bg-dark-surface"
+              className="relative w-full max-w-3xl rounded border border-text-slate-subtle/30 bg-canvas/50"
             >
-              <button onClick={() => setSelectedProjectId(null)} className="absolute top-4 right-4 p-2 text-text-secondary hover:text-accent-blue hover:bg-dark-bg/50 rounded transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue" aria-label="Close">✕</button>
+              <button onClick={() => setSelectedProjectId(null)} className="absolute top-4 right-4 p-2 text-slate-subtle hover:text-sky-cyan hover:bg-canvas/50 rounded transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-cyan" aria-label="Close">✕</button>
               <div className="p-6 md:p-8 overflow-y-auto max-h-[80vh]"><ProjectDetails projectId={selectedProjectId} /></div>
             </motion.div>
           </motion.div>

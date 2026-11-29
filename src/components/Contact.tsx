@@ -48,10 +48,10 @@ export default function ContactSection() {
         viewport={{ once: true }}
         className="mb-16 text-center"
       >
-        <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-3 tracking-tight">
+        <h2 className="text-3xl md:text-4xl font-bold text-slate-light mb-3 tracking-tight">
           Let's Connect
         </h2>
-        <p className="text-text-secondary text-sm md:text-base max-w-prose mx-auto">
+        <p className="text-slate-subtle text-sm md:text-base max-w-prose mx-auto">
           Have a project, idea, or just want to chat? I'd love to hear from you.
           Reach out through the form below or via email.
         </p>
@@ -69,12 +69,12 @@ export default function ContactSection() {
         >
           {/* Email */}
           <div>
-            <h3 className="font-semibold text-text-primary mb-4 text-sm tracking-wide">
+            <h3 className="font-semibold text-slate-light mb-4 text-sm tracking-wide">
               CONTACT
             </h3>
             <a
               href="mailto:zaeemsheikh102@gmail.com"
-              className="inline-flex items-center gap-3 text-text-secondary hover:text-accent-blue transition-colors duration-200 group"
+              className="inline-flex items-center gap-3 text-slate-subtle hover:text-sky-cyan transition-colors duration-200 group"
             >
               <Mail className="w-5 h-5 group-hover:scale-110 transition-transform duration-200" />
               <span className="text-sm break-all">zaeemsheikh102@gmail.com</span>
@@ -83,7 +83,7 @@ export default function ContactSection() {
 
           {/* Social Links */}
           <div>
-            <h3 className="font-semibold text-text-primary mb-4 text-sm tracking-wide">
+            <h3 className="font-semibold text-slate-light mb-4 text-sm tracking-wide">
               FOLLOW
             </h3>
             <div className="flex gap-4">
@@ -91,7 +91,7 @@ export default function ContactSection() {
                 href="https://github.com/MuhammadZaeem500"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 rounded border border-text-secondary/30 text-text-secondary hover:border-accent-blue hover:text-accent-blue hover:bg-accent-blue/10 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
+                className="p-3 rounded border border-text-slate-subtle/30 text-slate-subtle hover:border-sky-cyan hover:text-sky-cyan hover:bg-sky-cyan/10 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-cyan"
                 aria-label="GitHub profile"
               >
                 <Github className="w-5 h-5" />
@@ -100,7 +100,7 @@ export default function ContactSection() {
                 href="https://www.linkedin.com/in/muhammad-zaeem-sheikh"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 rounded border border-text-secondary/30 text-text-secondary hover:border-accent-blue hover:text-accent-blue hover:bg-accent-blue/10 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
+                className="p-3 rounded border border-text-slate-subtle/30 text-slate-subtle hover:border-sky-cyan hover:text-sky-cyan hover:bg-sky-cyan/10 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-cyan"
                 aria-label="LinkedIn profile"
               >
                 <Linkedin className="w-5 h-5" />
@@ -115,9 +115,9 @@ export default function ContactSection() {
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="p-6 rounded-lg border border-slate-800 bg-dark-surface hover:border-slate-700 transition-colors duration-200"
+          className="p-6 rounded-lg border border-sky-cyan bg-canvas/50 hover:border-sky-cyan transition-colors duration-200"
         >
-          <h3 className="font-semibold text-text-primary mb-4 text-sm tracking-wide">
+          <h3 className="font-semibold text-slate-light mb-4 text-sm tracking-wide">
             SEND MESSAGE
           </h3>
           <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
@@ -127,7 +127,7 @@ export default function ContactSection() {
                 type="text"
                 name="user_name"
                 placeholder="Name"
-                className="px-3 py-2 rounded bg-dark-bg border border-text-secondary/30 text-sm text-text-primary placeholder-text-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:border-transparent transition-all duration-200"
+                className="px-3 py-2 rounded bg-canvas border border-text-slate-subtle/30 text-sm text-slate-light placeholder-text-slate-subtle/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-cyan focus-visible:border-transparent transition-all duration-200"
                 required
                 aria-label="Your name"
               />
@@ -135,7 +135,7 @@ export default function ContactSection() {
                 type="email"
                 name="user_email"
                 placeholder="Email"
-                className="px-3 py-2 rounded bg-dark-bg border border-text-secondary/30 text-sm text-text-primary placeholder-text-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:border-transparent transition-all duration-200"
+                className="px-3 py-2 rounded bg-canvas border border-text-slate-subtle/30 text-sm text-slate-light placeholder-text-slate-subtle/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-cyan focus-visible:border-transparent transition-all duration-200"
                 required
                 aria-label="Your email"
               />
@@ -146,7 +146,7 @@ export default function ContactSection() {
               type="text"
               name="subject"
               placeholder="Subject"
-              className="w-full px-3 py-2 rounded bg-dark-bg border border-text-secondary/30 text-sm text-text-primary placeholder-text-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:border-transparent transition-all duration-200"
+              className="w-full px-3 py-2 rounded bg-canvas border border-text-slate-subtle/30 text-sm text-slate-light placeholder-text-slate-subtle/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-cyan focus-visible:border-transparent transition-all duration-200"
               required
               aria-label="Message subject"
             />
@@ -156,7 +156,7 @@ export default function ContactSection() {
               name="message"
               placeholder="Message"
               rows={5}
-              className="w-full px-3 py-2 rounded bg-dark-bg border border-text-secondary/30 text-sm text-text-primary placeholder-text-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:border-transparent transition-all duration-200 resize-none"
+              className="w-full px-3 py-2 rounded bg-canvas border border-text-slate-subtle/30 text-sm text-slate-light placeholder-text-slate-subtle/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-cyan focus-visible:border-transparent transition-all duration-200 resize-none"
               required
               aria-label="Your message"
             />
@@ -165,12 +165,12 @@ export default function ContactSection() {
             <button
               type="submit"
               disabled={status === "loading"}
-              className="w-full flex items-center justify-center gap-2 bg-accent-blue text-dark-bg font-medium py-2.5 rounded text-sm hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue transition-all duration-200"
+              className="w-full flex items-center justify-center gap-2 bg-sky-cyan text-canvas font-medium py-2.5 rounded text-sm hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-cyan transition-all duration-200"
               aria-busy={status === "loading"}
             >
               {status === "loading" ? (
                 <>
-                  <div className="w-4 h-4 border-2 border-dark-bg border-t-transparent rounded-full animate-spin" />
+                  <div className="w-4 h-4 border-2 border-sky-cyan border-t-transparent rounded-full animate-spin" />
                   Sending...
                 </>
               ) : (

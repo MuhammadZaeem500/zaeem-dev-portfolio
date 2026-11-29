@@ -31,18 +31,18 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="fixed top-0 w-full z-50 border-b border-slate-800/50 bg-dark-bg/80 backdrop-blur-sm">
+    <nav className="fixed top-0 w-full z-50 border-b border-sky-cyan bg-canvas/80 backdrop-blur-sm">
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
         {/* Logo */}
         <div className="flex items-center gap-2">
-          <span className="text-sm font-mono text-accent-blue">&lt;/&gt;</span>
-          <span className="text-sm font-semibold text-text-primary">M.Zaeem</span>
+          <span className="text-sm font-mono text-sky-cyan">&lt;/&gt;</span>
+          <span className="text-sm font-semibold text-slate-light">M.Zaeem</span>
         </div>
 
         {/* Mobile menu button */}
         <button
           ref={menuButtonRef}
-          className="lg:hidden text-lg text-text-primary focus:outline-none"
+          className="lg:hidden text-lg text-slate-light focus:outline-none"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label="Toggle menu"
         >
@@ -55,7 +55,7 @@ export default function Navbar() {
             <a
               key={item.name}
               href={item.path}
-              className="text-sm text-text-secondary hover:text-text-primary transition duration-200"
+              className="text-sm text-slate-subtle hover:text-slate-light transition duration-200"
             >
               {item.name}
             </a>
@@ -67,7 +67,7 @@ export default function Navbar() {
           <a
             href="/CV.pdf"
             download="Muhammad Zaeem Resume.pdf"
-            className="text-xs font-medium px-3 py-2 rounded border border-slate-800 text-accent-blue hover:bg-slate-900/50 transition duration-200"
+            className="text-xs font-medium px-3 py-2 rounded border border-sky-cyan text-sky-cyan hover:bg-sky-cyan/5 focus-visible:ring-2 focus-visible:ring-sky-cyan transition duration-200"
           >
             Resume
           </a>
@@ -78,14 +78,14 @@ export default function Navbar() {
       {isMenuOpen && (
         <div
           ref={menuRef}
-          className="lg:hidden border-t border-slate-800/50 bg-dark-surface py-4"
+          className="lg:hidden border-t border-sky-cyan bg-canvas/50 py-4"
         >
           <div className="px-6 space-y-3 flex flex-col">
             {menuItems.map((item) => (
               <a
                 key={item.name}
                 href={item.path}
-                className="text-sm text-text-secondary hover:text-text-primary transition duration-200 py-2"
+                className="text-sm text-slate-subtle hover:text-slate-light transition duration-200 py-2"
                 onClick={() => setIsMenuOpen(false)}
               >
                 {item.name}
@@ -94,7 +94,7 @@ export default function Navbar() {
             <a
               href="/CV.pdf"
               download="Muhammad Zaeem Resume.pdf"
-              className="text-xs font-medium px-3 py-2 rounded border border-slate-800 text-accent-blue hover:bg-slate-900/50 transition duration-200 w-fit mt-2"
+              className="text-xs font-medium px-3 py-2 rounded border border-sky-cyan text-sky-cyan hover:bg-canvas/50 transition duration-200 w-fit mt-2"
             >
               Resume
             </a>
