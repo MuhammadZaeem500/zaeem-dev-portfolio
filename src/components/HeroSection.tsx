@@ -1,7 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 export default function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
@@ -25,6 +24,9 @@ export default function HeroSection() {
       transition: { duration: 0.5 },
     },
   };
+
+  const ctaButtonClass =
+    "px-5 py-2.5 rounded-lg border border-sky-cyan bg-white text-sky-cyan text-sm font-semibold hover:bg-sky-cyan hover:border-sky-cyan hover:text-white hover:-translate-y-0.5 hover:shadow-md hover:shadow-sky-cyan/20 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-white transition-all duration-200 w-full sm:w-auto text-center font-montserrat-alternates";
 
   return (
     <section
@@ -65,23 +67,17 @@ export default function HeroSection() {
           variants={itemVariants}
           className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4"
         >
-          <a
-            href="#projects"
-            className="px-5 py-2.5 rounded bg-sky-cyan text-white text-sm font-medium hover:bg-sky-cyan-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-white transition-colors duration-200 w-full sm:w-auto text-center font-montserrat-alternates font-semibold"
-          >
+          <a href="#projects" className={ctaButtonClass}>
             View Projects
           </a>
-          <a
-            href="#experience"
-            className="px-5 py-2.5 rounded border-2 border-sky-cyan text-sky-cyan text-sm font-medium hover:bg-sky-cyan-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-white transition-colors duration-200 w-full sm:w-auto text-center font-montserrat-alternates font-semibold"
-          >
+          <a href="#experience" className={ctaButtonClass}>
             Experience
           </a>
           <a
             href="/CV.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 py-2.5 rounded border-2 border-slate-300 text-slate-light text-sm font-medium hover:border-sky-cyan hover:text-sky-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-white transition-colors duration-200 w-full sm:w-auto text-center font-montserrat-alternates font-semibold"
+            className={ctaButtonClass}
           >
             Resume
           </a>

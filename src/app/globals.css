@@ -8,6 +8,29 @@
   --accent-blue: #0284C7;
 }
 
+@theme {
+  /* Fonts */
+  --font-sans: "Montserrat", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-space-grotesk: "Space Grotesk", "Montserrat", sans-serif;
+  --font-cairo-play: "Cairo Play", sans-serif;
+  --font-montserrat-alternates: "Montserrat Alternates", sans-serif;
+  --font-montserrat: "Montserrat", sans-serif;
+  --font-rubik-storm: "Rubik Storm", cursive, sans-serif;
+  --font-science-gothic: "Science Gothic", sans-serif;
+
+  /* Light Mode Color Tokens */
+  --color-canvas: #FFFFFF;
+  --color-canvas-dark: #F8FAFC;
+  --color-sky-cyan: #0284C7;
+  --color-sky-cyan-dark: #0369A1;
+  --color-sky-cyan-light: #E0F2FE;
+  --color-slate-light: #090B10;
+  --color-slate-subtle: #475569;
+  --color-text-primary: #090B10;
+  --color-text-secondary: #1E293B;
+  --color-text-muted: #475569;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -15,29 +38,33 @@ html {
 body {
   background-color: #FFFFFF;
   color: #090B10;
-  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 .font-cairo-play {
-  font-family: var(--font-cairo-play), 'Cairo Play', sans-serif;
+  font-family: var(--font-cairo-play), "Cairo Play", sans-serif;
 }
 
 .font-montserrat {
-  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
 }
 
 .font-montserrat-alternates {
-  font-family: var(--font-montserrat-alternates), 'Montserrat Alternates', sans-serif;
+  font-family: var(--font-montserrat-alternates), "Montserrat Alternates", sans-serif;
 }
 
 .font-rubik-storm {
-  font-family: var(--font-rubik-storm), 'Rubik Storm', serif;
+  font-family: var(--font-rubik-storm), "Rubik Storm", cursive, sans-serif;
+}
+
+.font-science-gothic {
+  font-family: var(--font-science-gothic), "Science Gothic", sans-serif;
 }
 
 .font-space-grotesk {
-  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), "Space Grotesk", sans-serif;
 }
 
 /* Clean, minimal light mode scrollbar */
