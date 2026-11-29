@@ -61,10 +61,10 @@ export default function Skills() {
       className="py-20 px-6 md:px-16 max-w-6xl mx-auto"
     >
       <div className="mb-16">
-        <h2 className="text-3xl md:text-4xl font-bold text-slate-light mb-3">
+        <h2 className="text-3xl md:text-4xl font-bold text-slate-light mb-3 font-cairo-play">
           Technical Skills
         </h2>
-        <p className="text-slate-subtle text-sm md:text-base">
+        <p className="text-text-secondary text-sm md:text-base font-montserrat">
           Technologies used across full-stack engineering, AI systems, and data workflows.
         </p>
       </div>
@@ -77,16 +77,16 @@ export default function Skills() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: idx * 0.1 }}
             viewport={{ once: true }}
-            className="p-5 rounded border border-sky-cyan bg-canvas/50 space-y-4"
+            className="p-5 rounded border-2 border-slate-200 bg-canvas-dark space-y-4 shadow-sm hover:border-sky-cyan transition duration-300"
           >
-            <h3 className="font-semibold text-sm text-sky-cyan">
+            <h3 className="font-semibold text-sm text-sky-cyan font-montserrat-alternates">
               {group.title}
             </h3>
             <div className="flex flex-wrap gap-2">
               {group.items.map((item) => (
                 <span
                   key={item}
-                  className="px-2.5 py-1 rounded text-xs font-medium bg-canvas text-slate-subtle border border-sky-cyan"
+                  className="px-2.5 py-1 rounded text-xs font-medium bg-white text-text-secondary border border-slate-200 hover:border-sky-cyan hover:text-sky-cyan transition-colors"
                 >
                   {item}
                 </span>
