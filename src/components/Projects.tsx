@@ -52,7 +52,7 @@ const PROJECTS = [
     category: "ai",
     description:
       "End-to-end data analysis and fare prediction system trained on 2.3M NYC Yellow Taxi trip records.",
-    image: "/Images/NYCCab.png",
+    image: "/Images/NYC.png",
     tech: ["Python", "Pandas", "Scikit-learn", "FastAPI", "Render"],
     liveUrl: "https://nyc-yellow-taxi-data-analysis.onrender.com/",
   },
@@ -62,7 +62,7 @@ const PROJECTS = [
     category: "ai",
     description:
       "Loan approval prediction system with 92.62% accuracy. Interactive Gradio interface for eligibility predictions.",
-    image: "/Images/LoanLens.png",
+    image: "/Images/LoansLens.png",
     tech: ["Python", "Scikit-learn", "Pandas", "Seaborn", "Gradio"],
     liveUrl: "https://loan-lens-vkb3.onrender.com/",
     githubUrl: "https://github.com/MuhammadZaeem500/loan-lens",
@@ -128,21 +128,32 @@ export default function Projects() {
           >
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
               <div className={i % 2 ? "lg:order-2" : ""}>
-                <div className="aspect-video rounded border border-slate-800 bg-dark-surface overflow-hidden flex items-center justify-center">
+                <div className="aspect-video rounded border border-text-secondary/30 bg-dark-surface overflow-hidden flex items-center justify-center group">
                   {!failedImages[p.id] ? (
-                    <img src={p.image} alt={p.title} onError={() => setFailedImages((prev) => ({ ...prev, [p.id]: true }))} className="w-full h-full object-cover" />
+                    <img src={p.image} alt={p.title} onError={() => setFailedImages((prev) => ({ ...prev, [p.id]: true }))} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
                   ) : (
-                    <p className="text-sm text-accent-blue">{p.title} Preview</p>
+                    <div className="text-center space-y-2">
+                      <p className="text-sm text-text-secondary">Image unavailable</p>
+                      <p className="text-xs text-text-secondary/60">{p.title}</p>
+                    </div>
                   )}
                 </div>
               </div>
               <div className={`space-y-4 \${i % 2 ? "lg:order-1" : ""}`}>
                 <h3 className="text-2xl md:text-3xl font-bold text-text-primary">{p.title}</h3>
                 <p className="text-text-secondary leading-relaxed text-sm md:text-base">{p.description}</p>
-                <button onClick={() => setSelectedProjectId(p.id)} className="inline-flex items-center gap-2 px-4 py-2 rounded text-sm font-medium bg-accent-blue text-dark-bg hover:bg-blue-500 transition duration-200">View Project <span>→</span></button>
+                <div className="flex flex-wrap gap-2">
+                  <button onClick={() => setSelectedProjectId(p.id)} className="inline-flex items-center gap-2 px-4 py-2 rounded text-sm font-medium bg-accent-blue text-dark-bg hover:opacity-90 transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue">View Project <span>→</span></button>
+                  {p.liveUrl && (
+                    <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-3 py-2 rounded border border-text-secondary text-text-secondary text-sm font-medium hover:border-accent-blue hover:text-accent-blue transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue">Live</a>
+                  )}
+                  {p.githubUrl && (
+                    <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-3 py-2 rounded border border-text-secondary text-text-secondary text-sm font-medium hover:border-accent-blue hover:text-accent-blue transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue">Code</a>
+                  )}
+                </div>
               </div>
             </div>
-            <div className="flex flex-wrap gap-2 justify-center">{p.tech.map((t) => <span key={t} className="px-3 py-1 rounded text-xs font-medium bg-dark-surface border border-slate-800 text-text-secondary">{t}</span>)}</div>
+            <div className="flex flex-wrap gap-2 pt-4 border-t border-text-secondary/20">{p.tech.map((t) => <span key={t} className="px-2.5 py-1 rounded text-xs font-medium bg-dark-bg border border-text-secondary/20 text-text-secondary hover:border-accent-blue hover:text-accent-blue transition-colors duration-200">{t}</span>)}</div>
           </motion.div>
         ))}
       </div>
@@ -161,9 +172,9 @@ export default function Projects() {
               animate={{ scale: 1 }}
               exit={{ scale: 0.95 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl rounded border border-slate-800 bg-dark-surface"
+              className="relative w-full max-w-3xl rounded border border-text-secondary/30 bg-dark-surface"
             >
-              <button onClick={() => setSelectedProjectId(null)} className="absolute top-4 right-4 p-2 text-text-secondary hover:text-text-primary transition">✕</button>
+              <button onClick={() => setSelectedProjectId(null)} className="absolute top-4 right-4 p-2 text-text-secondary hover:text-accent-blue hover:bg-dark-bg/50 rounded transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue" aria-label="Close">✕</button>
               <div className="p-6 md:p-8 overflow-y-auto max-h-[80vh]"><ProjectDetails projectId={selectedProjectId} /></div>
             </motion.div>
           </motion.div>
