@@ -53,3 +53,8 @@ __pycache__/
 *.py[cod]
 .env
 .env.local
+# Local backup files
+*.bak
+*.backup
+*.bak.*
+*.backup.*

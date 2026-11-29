@@ -1,17 +1,26 @@
-module.exports = {
+import type { Config } from 'tailwindcss';
+
+const config: Config = {
+  content: [
+    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
+  ],
   theme: {
     extend: {
       fontFamily: {
-        'space-grotesk': ['\"Space Grotesk\"', 'sans-serif'],
+        'space-grotesk': ['"Space Grotesk"', 'sans-serif'],
       },
       colors: {
-        'dark-bg': '#090B10',
-        'dark-surface': '#10141D',
-        'text-primary': '#F8FAFC',
-        'text-secondary': '#94A3B8',
-        'accent-blue': '#60A5FA',
+        'dark-bg': '#1A5F7A',
+        'dark-surface': '#2A7A99',
+        'text-primary': '#FFFFFF',
+        'text-secondary': '#B8D9F1',
+        'accent-blue': '#4BA3C3',
       },
     },
   },
   darkMode: 'selector',
 };
+
+export default config;
