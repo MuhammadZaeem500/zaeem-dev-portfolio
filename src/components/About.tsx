@@ -22,7 +22,7 @@ export default function About() {
             className="w-full max-w-sm aspect-square rounded-lg overflow-hidden border border-sky-cyan bg-canvas/50 transition-all duration-300 cursor-pointer"
           >
             <img
-              src="/Images/Me-Imagined.jpg"
+              src="/Images/Zaeem.jpg"
               alt="Muhammad Zaeem"
               className="w-full h-full object-cover"
             />
